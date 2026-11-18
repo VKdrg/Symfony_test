@@ -30,14 +30,14 @@ class WorkPiece
      * @var Collection<int, Copy>
      */
     #[ORM\OneToMany(targetEntity: Copy::class, mappedBy: 'idWorkPiece')]
-    #[ORM\JoinTable(name: 'work_piece_category')]
+    #[ORM\JoinTable(name: 'copy')]
     private Collection $copies;
 
     /**
      * @var Collection<int, Category>
      */
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'workPieces')]
-    #[ORM\JoinTable(name: 'work_piece_author')]
+    #[ORM\JoinTable(name: 'category')]
     private Collection $category;
 
     /**

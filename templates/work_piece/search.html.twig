@@ -1,0 +1,22 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Recherche{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_workpiece') }}">Consulter le catalogue</a>
+
+    <form action="{{ path('display_workpiece') }}" method="GET">    {# path correspond au name de la route dans le controller #}
+        <input type="text" name="titre" placeholder="Saisir un titre" value="{{ titre }}">
+        <button type="submit"></button>
+    </form> 
+
+    {# afficher les résultats #}
+    {% if works is empty %}
+        <p>Aucune oeuvre trouvée.</p>
+    {% else %}
+        {% for work in works %}
+            <h3>Title : {{ work.title }}</h3>
+            <p>Date de sortie : {{ work.release_date | date('d/m/Y H:i:s') }}</p>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

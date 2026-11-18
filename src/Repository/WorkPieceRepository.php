@@ -16,6 +16,15 @@ class WorkPieceRepository extends ServiceEntityRepository
         parent::__construct($registry, WorkPiece::class);
     }
 
+    public function searchTitle(string $title): array
+    {
+        return $this-> createQueryBuilder('o')
+            ->andWhere('o.title LIKE :title')               // LIKE pour autoriser la recherche partielle
+            ->setParameter('title', '%' . $title . '%')     // pour le LIKE (c'est SQL)
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return WorkPiece[] Returns an array of WorkPiece objects
 //     */
