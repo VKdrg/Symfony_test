@@ -37,7 +37,7 @@ class WorkPiece
      * @var Collection<int, Category>
      */
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'workPieces')]
-    #[ORM\JoinTable(name: 'category')]
+    #[ORM\JoinTable(name: 'work_piece_category')]
     private Collection $category;
 
     /**
