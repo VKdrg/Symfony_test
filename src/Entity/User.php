@@ -7,11 +7,14 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Override;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-class User
+class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -47,6 +50,9 @@ class User
      */
     #[ORM\OneToMany(targetEntity: Loan::class, mappedBy: 'user')]
     private Collection $loans;
+
+    #[ORM\Column(type: Types::JSON)]
+    private array $role = [];
 
     public function __construct()
     {
@@ -92,6 +98,11 @@ class User
         $this->email = $email;
 
         return $this;
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
     }
 
     public function getPassword(): ?string
@@ -158,5 +169,25 @@ class User
         }
 
         return $this;
+    }
+
+    public function getRoles(): array
+    {
+        // garantit que chaque user a au moins le role user 
+        $role = $this->role;
+        $role[] = 'ROLE_USER';
+        return array_unique($role);
+    }
+
+    public function setRole(array $role): static
+    {
+        $this->role = $role;
+
+        return $this;
+    }
+
+    public function eraseCredentials(): void
+    {
+        // throw new \Exception('Not implemented');
     }
 }

@@ -15,7 +15,7 @@ class WorkType
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 100)]
+    #[ORM\Column(length: 100, nullable: false)]
     private ?string $libelle = null;
 
     /**
@@ -75,5 +75,10 @@ class WorkType
         }
 
         return $this;
+    }
+
+    public function __toString(): string
+    {
+        return $this->libelle ?? "";
     }
 }

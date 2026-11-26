@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\ResaStatus;
 use App\Repository\LoanRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -14,10 +15,10 @@ class Loan
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTime $loanDate = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: false)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $returnDateProgrammed = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
@@ -29,6 +30,12 @@ class Loan
 
     #[ORM\ManyToOne(inversedBy: 'loans')]
     private ?User $user = null;
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $reservationDate = null;
+
+    #[ORM\Column(type: ResaStatus::class)]
+    private ?ResaStatus $resa_status = null;
 
     // Join_on_User
 
@@ -42,7 +49,7 @@ class Loan
         return $this->loanDate;
     }
 
-    public function setLoanDate(\DateTime $loanDate): static
+    public function setLoanDate(?\DateTime $loanDate): static
     {
         $this->loanDate = $loanDate;
 
@@ -54,7 +61,7 @@ class Loan
         return $this->returnDateProgrammed;
     }
 
-    public function setReturnDateProgrammed(\DateTimeImmutable $returnDateProgrammed): static
+    public function setReturnDateProgrammed(?\DateTimeImmutable $returnDateProgrammed): static
     {
         $this->returnDateProgrammed = $returnDateProgrammed;
 
@@ -66,7 +73,7 @@ class Loan
         return $this->returnDateReal;
     }
 
-    public function setReturnDateReal(\DateTimeImmutable $returnDateReal): static
+    public function setReturnDateReal(?\DateTimeImmutable $returnDateReal): static
     {
         $this->returnDateReal = $returnDateReal;
 
@@ -94,6 +101,29 @@ class Loan
     {
         $this->user = $user;
 
+        return $this;
+    }
+
+    public function getReservationDate(): ?\DateTimeImmutable
+    {
+        return $this->reservationDate;
+    }
+
+    public function setReservationDate(?\DateTimeImmutable $reservationDate): static
+    {
+        $this->reservationDate = $reservationDate;
+
+        return $this;
+    }
+
+    public function getResaStatus() : ?ResaStatus
+    {
+        return $this->resa_status;
+    }
+
+    public function setResaStatus(ResaStatus $resa_status) : static 
+    {
+        $this->resa_status = $resa_status;
         return $this;
     }
 }

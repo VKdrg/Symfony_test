@@ -6,6 +6,7 @@
     <a href="{{ path('app_workpiece') }}">Consulter le catalogue</a>
 
     <form action="{{ path('display_workpiece') }}" method="GET">    {# path correspond au name de la route dans le controller #}
+        <input type="hidden" name="_token" value="{{ csrf_token('display' ~ oeuvre.id) }}">          {# Token CSRF -- /!\ à value (ici 'display') #}
         <input type="text" name="titre" placeholder="Saisir un titre" value="{{ titre }}">
         <button type="submit"></button>
     </form> 

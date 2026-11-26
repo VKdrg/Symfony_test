@@ -4,7 +4,7 @@
 
 {% block body %}
     <h1>Ajouter une oeuvre</h1>
-    {{ form_start(form) }}
+    {{ form_start(form) }}               {# si besoin d'une method, ajouter comme ça : form_start(form, method) #}
         {{ form_row(form.title) }}
         {{ form_row(form.release_date) }}
         {{ form_row(form.type) }}

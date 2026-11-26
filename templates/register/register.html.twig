@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello RegisterController!{% endblock %}
+
+{% block body %}
+    <h1>Register</h1>
+    {% for message in app.flashes('error') %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <form action="" method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('register') }}">
+
+        <label for="lastName">Last Name</label>
+        <input type="text" name="lastname" id="lastname">
+        
+        <label for="firstName">First Name</label>
+        <input type="text" name="firstname" id="firstname">
+        
+        <label for="email">E-mail</label>
+        <input type="email" name="email" id="email">
+        
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password">
+        
+        <button type="submit">Register</button>
+
+        <p>
+            Already registered ?
+            <a href="{{ path('app_login') }}">Log in</a>
+        </p>
+    </form>
+{% endblock %}

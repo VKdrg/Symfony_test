@@ -19,8 +19,8 @@ class WorkPiece
     #[ORM\Column(length: 100)]
     private ?string $title = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
-    private ?\DateTime $release_date = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    public ?\DateTimeImmutable $release_date = null; // <- DateTimeImmutable needs to match Types::DATETIME_IMMUTABLE on prev line & l.78
 
     #[ORM\ManyToOne(inversedBy: 'workPieces')]
     #[ORM\JoinTable(name: 'WorkType')]
@@ -70,12 +70,12 @@ class WorkPiece
         return $this;
     }
 
-    public function getReleaseDate(): ?\DateTime
+    public function getReleaseDate(): ?\DateTimeImmutable
     {
         return $this->release_date;
     }
 
-    public function setReleaseDate(\DateTime $release_date): static
+    public function setReleaseDate(\DateTimeImmutable $release_date): static
     {
         $this->release_date = $release_date;
 
