@@ -1,0 +1,9 @@
+<div{{ attributes }} class="card">
+    <h3> {{workpiece.title}} </h3>
+    <p>Publication : {{ workpiece.releaseDate|date('Y') }}</p>
+
+    <form action="{{ path('app_loan', { 'id': workpiece.id }) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('reserver_' ~ workpiece.id) }}">
+        <button type="submit">Réserver</button>
+    </form>
+</div>

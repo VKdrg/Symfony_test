@@ -18,7 +18,7 @@ class WorkpieceType extends AbstractType
     {//                             ⮤ interface spéciale pour les forms
         $builder
             ->add('title')
-            ->add('release_date', DateType::class, [ // ⭠ DateType::class pour 
+            ->add('releaseDate', DateType::class, [ // ⭠ DateType::class pour 
                 'widget' => 'single_text',
                 'widget' => 'datetime_immutable' // ⭠ indiquer à PHP le type de valeur
             ])

@@ -5,8 +5,9 @@
 {% block body %}
 
 <h1>La liste des oeuvres</h1>
+{{ component('SearchWorkpiece') }}
 
-{% if works is empty %}      {# works vient de WorkPieceController l.24 ('works' => ...) #}
+{# {% if works is empty %}       works vient de WorkPieceController l.24 ('works' => ...) 
     <p>Aucune oeuvre trouvée</p>
 {% else %}
     <table border="1" cellpadding="10">
@@ -21,26 +22,26 @@
             {% for work in works %}
                 <tr>
                     <td>{{ work.title }}</td>
-                    <td>{{ work.release_date | date('d/m/Y H:i:s') }}</td>
+                    <td>{{ work.releaseDate | date('d/m/Y H:i:s') }}</td>
                     <td>
-                        {#                         ⮦ = value de name: de la route dans le Controller        #}
+                                                    ⮦ = name: de la route dans le Controller        
                         <form action="{{ path('edit_workpiece', {'id': work.id})}}" method="POST">
-                            <input type="hidden" name="_token" value="{{ csrf_token('edit' ~ work.id) }}">            {# Token CSRF #}
+                            <input type="hidden" name="_token" value="{{ csrf_token('edit' ~ work.id) }}">            Token CSRF
                             <button type="submit">Modifier</button>
                         </form> 
                         <form action="{{ path('delete_workpiece', {'id': work.id})}}" method="POST">
-                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ work.id) }}">          {# Token CSRF #}
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ work.id) }}">           Token CSRF 
                             <button type="submit">Supprimer</button>
                         </form> 
                         
                         <form action="{{ path('app_loan', {'id': work.id}) }}">
-                            <input type="hidden" name="_token" value="loan_">           {# 'loan_' vient de LoanController l.24 #}
+                            <input type="hidden" name="_token" value="loan_">           'loan_' vient de LoanController l.24 
                             <button type="submit">Réserver</button>
                         </form>
                     </td>
                 </tr>
             {% endfor %}
         </tbody>
-    </table>
-{% endif %}
+    </table> 
+{% endif %}#}
 {% endblock %}

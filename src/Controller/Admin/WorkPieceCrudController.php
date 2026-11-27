@@ -21,7 +21,7 @@ class WorkPieceCrudController extends AbstractCrudController
         return [
             IdField::new('id')->hideOnForm(),
             TextField::new('title', 'Title'),
-            DateTimeField::new('release_date', 'Release date')->setFormat('dd/MM/YYYY'),
+            DateTimeField::new('releaseDate', 'Release date')->setFormat('dd/MM/YYYY'),
             AssociationField::new('workType', 'Support type'),
             AssociationField::new('category', 'Category(ies)'),
             AssociationField::new('author', 'Author(s)')

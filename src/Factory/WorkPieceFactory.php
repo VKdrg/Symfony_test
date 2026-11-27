@@ -34,7 +34,7 @@ final class WorkPieceFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'release_date' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime('-50 years', 'Europe/Paris')),
+            'releaseDate' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime('-50 years', 'Europe/Paris')),
             'title' => self::faker()->words(5, true),
         ];
     }

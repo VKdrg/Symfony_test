@@ -1,0 +1,12 @@
+<div{{ attributes }} id="whatever">
+    <input type="text" data-model="search" placeholder="Rechercher une oeuvre...">
+    {#                      ↳ attribut Symfony UX Live Component qui lie l'input à $search #}
+    <div class="wrapper">{#             ↱ tableau this, propriété symfony #}
+    {% for work in this.workpiece %}{#  |           ↱ élément du tableau this #}
+        {{ component('WorkpieceCard', {workpiece: work})}}
+    {% else %}{#                                    ↳ important pour lui dire comment afficher la date  #}
+        <p>Aucune oeuvre ne correspond à la recherche.</p>
+    {% endfor %}
+    </div>
+
+</div>
