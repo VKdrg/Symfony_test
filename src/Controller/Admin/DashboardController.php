@@ -30,6 +30,8 @@ class DashboardController extends AbstractDashboardController
                 ->generateUrl()
         );
 
+        
+
 
         // Option 1. You can make your dashboard redirect to some common page of your backend
         // return $this->redirectToRoute('admin_user_index');

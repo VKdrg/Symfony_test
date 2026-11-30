@@ -54,6 +54,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::JSON)]
     private array $role = [];
 
+    #[ORM\Column(type: Types::BOOLEAN)]
+    private ?bool $isConfirmed = null;
+
     public function __construct()
     {
         $this->loans = new ArrayCollection();
@@ -189,5 +192,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function eraseCredentials(): void
     {
         // throw new \Exception('Not implemented');
+    }
+
+    public function isConfirmed(): ?bool
+    {
+        return $this->isConfirmed;
+    }
+
+    public function setIsConfirmed(bool $isConfirmed): static
+    {
+        $this->isConfirmed = $isConfirmed;
+
+        return $this;
     }
 }

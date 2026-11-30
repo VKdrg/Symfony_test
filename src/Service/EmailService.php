@@ -11,12 +11,33 @@ class EmailService
         private MailerInterface $mailer
     ) {}
 
-    public function sendWelcomeEmail(string $userEmail): void
+    public function sendconfirmationEmmail(
+        string $userEmail,
+        string $confirmationURL
+    ) : void
     {
         $email = (new Email())
-            ->from('email@example.com')
+            ->from('sender@example.com')
             ->to($userEmail)
-            ->subject('Example subject of the email')
-            ->text('Content of the email\' body');
+            ->subject('Account confirmation')
+            // ->text('Cliquez sur ce lien pour confirmer votre compte.')
+            ->html('
+                <h1>Bienvenue ou whatever</h1>
+                <p>Pour activer votre compte, cliquez sur le lien suivant : <a href="' . htmlspecialchars($confirmationURL, ENT_QUOTES, 'UTF-8') .'">Confirmer le compte</a>.</p>
+            ');
+        $this->mailer->send($email);
     }
+
 }
+
+
+/**___MAIL DE BIENVENUE
+ *  public function sendWelcomeEmail(string $userEmail): void
+ *  {
+ *      $email = (new Email())
+ *           ->from('email@example.com')
+ *          ->to($userEmail)
+ *          ->subject('Example subject of the email')
+ *          ->text('Content of the email\' body');
+ *  }
+ */
